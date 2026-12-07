@@ -15,7 +15,7 @@ const count = ref(0)
       <img :src="viteLogo" class="vite" alt="Vite logo" />
     </div>
     <div>
-      <h1>Welcome to devOps Github actions</h1>
+      <h1>Welcome to frank devOps Github actions</h1>
     </div>
     <button type="button" class="counter" @click="count++">
       Count is {{ count }}
