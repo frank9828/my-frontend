@@ -1,14 +1,16 @@
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
-// 获取仓库名（例如你的仓库叫 my-frontend）
-// 在 GitHub Actions 中，会自动注入 GITHUB_REPOSITORY (格式: username/repo-name)
-const repoName = process.env.GITHUB_REPOSITORY ? process.env.GITHUB_REPOSITORY.split('/')[1] : '';
+// Docker / 本地默认挂在 /；GitHub Pages 需要 /仓库名/
+// 可用 BASE_PATH 显式覆盖，例如 BASE_PATH=/ 或 BASE_PATH=/my-frontend/
+const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] || 'my-frontend'
+const base =
+  process.env.BASE_PATH ||
+  (process.env.GITHUB_PAGES === 'true' ? `/${repoName}/` : '/')
 
 // https://vite.dev/config/
 export default defineConfig({
-  // 如果在 GitHub Actions 环境中，base 为 /仓库名/；否则为 /
-  base: process.env.GITHUB_ACTIONS ? `/${repoName}/` : '/',
+  base,
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
